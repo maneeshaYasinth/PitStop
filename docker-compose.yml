@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  auth-service:
+    build: ./auth-service
+    environment:
+      - PORT=3001
+      - JWT_SECRET=pitstop-secret-dev
+    networks:
+      - pitstop-net
+
+  driver-service:
+    build: ./driver-service
+    environment:
+      - PORT=3002
+    networks:
+      - pitstop-net
+
+  race-service:
+    build: ./race-service
+    environment:
+      - PORT=3003
+      - DRIVER_SERVICE_URL=http://driver-service:3002
+    depends_on:
+      - driver-service
+    networks:
+      - pitstop-net
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JWT_SECRET=pitstop-secret-dev
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - DRIVER_SERVICE_URL=http://driver-service:3002
+      - RACE_SERVICE_URL=http://race-service:3003
+    depends_on:
+      - auth-service
+      - driver-service
+      - race-service
+    networks:
+      - pitstop-net
+
+networks:
+  pitstop-net:
+    driver: bridge
