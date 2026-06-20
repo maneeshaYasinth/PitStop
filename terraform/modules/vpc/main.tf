@@ -18,6 +18,14 @@ resource "aws_vpc" "this"{
     }
 }
 
+resource "aws_internet_gateway" "this" {
+  vpc_id = aws_vpc.this.id
+
+  tags = {
+    Name = "${local.name}-igw"
+  }
+}
+
 resource "aws_subnet" "public" {
     count = length(local.public_subnets)
     vpc_id = aws_vpc.this.id
@@ -27,7 +35,7 @@ resource "aws_subnet" "public" {
 
     tags = {
         Name = "${local.name}-public-${count.index + 1}"
-        kubernetes.io/role/elb = "1"
+        "kubernetes.io/role/elb" = "1"
     }
 }
 

@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     aws = {
-        source = "harshicorp/aws"
-        version = "->5.0"
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
     }
   }
 
