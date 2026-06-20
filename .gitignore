@@ -33,3 +33,17 @@ docker-compose.override.yml
 # Ignore lockfiles if you prefer to keep them out of git
 # package-lock.json
 # yarn.lock
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+terraform.tfvars
+terraform.tfvars.json
+override.tf
+override.tf.json
+*.tfplan
+.terraform.tfstate
+.terraform.tfstate.backup
+.terraform.lock.hcl
+.terraform.d/
