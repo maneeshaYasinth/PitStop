@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: race-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: race-service
+  template:
+    metadata:
+      labels:
+        app: race-service
+    spec:
+      containers:
+        - name: race-service
+          image: 674506860390.dkr.ecr.ap-southeast-1.amazonaws.com/pitstop/race-service:latest
+          ports:
+            - containerPort: 3003
+          env:
+            - name: PORT
+              value: "3003"
+            - name: DRIVER_SERVICE_URL
+              value: "http://driver-service:3002"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3003
+            initialDelaySeconds: 5
+            periodSeconds: 10
